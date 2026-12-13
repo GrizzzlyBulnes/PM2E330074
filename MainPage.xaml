@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             x:Class="PM2E330074.MainPage">
+
+
+    <Grid RowDefinitions="*, Auto" Padding="10" RowSpacing="10">
+
+        <maps:Map x:Name="mapa" IsShowingUser="True" />
+
+        <VerticalStackLayout Grid.Row="1" Spacing="8">
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+
+                <Button Text="Mi ubicación" Clicked="OnUbicacion_Clicked"/>
+
+                <Button Grid.Column="1" Text="Sucursal cercana" Clicked="OnSucursal_Clicked"/>
+
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+
+                <Button Text="Acercar 1 km" Clicked="OnAcercar_Clicked"/>
+
+                <Button Grid.Column="1" Text="Alejar 10 km" Clicked="OnAlejar_Clicked"/>
+
+            </Grid>
+
+            <Label x:Name="lblDistancia" Text="Distancia: --" HorizontalOptions="Center"/>
+
+            <Label x:Name="lblCobertura" Text="Cobertura: --" HorizontalOptions="Center"/>
+
+            <Label x:Name="lblEstado" Text="Presiona un botón para comenzar."
+                   HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>
