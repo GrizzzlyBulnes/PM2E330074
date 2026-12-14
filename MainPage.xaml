@@ -13,17 +13,21 @@
 
             <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
 
-                <Button Text="Mi ubicación" Clicked="OnUbicacion_Clicked"/>
+                <Button Text="Mi ubicación" BackgroundColor="#3B79AD" TextColor="White"
+                        Clicked="OnUbicacion_Clicked"/>
 
-                <Button Grid.Column="1" Text="Sucursal cercana" Clicked="OnSucursal_Clicked"/>
+                <Button Grid.Column="1" Text="Sucursal cercana" BackgroundColor="#3B79AD" TextColor="White"
+                        Clicked="OnSucursal_Clicked"/>
 
             </Grid>
 
             <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
 
-                <Button Text="Acercar 1 km" Clicked="OnAcercar_Clicked"/>
+                <Button Text="Acercar 1 km" BackgroundColor="#4EADF5"
+                        Clicked="OnAcercar_Clicked"/>
 
-                <Button Grid.Column="1" Text="Alejar 10 km" Clicked="OnAlejar_Clicked"/>
+                <Button Grid.Column="1" Text="Alejar 10 km" BackgroundColor="#4EADF5"
+                        Clicked="OnAlejar_Clicked"/>
 
             </Grid>
 

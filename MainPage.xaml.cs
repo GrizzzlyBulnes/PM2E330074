@@ -1,5 +1,4 @@
-﻿
-using Microsoft.Maui.Controls.Maps;
+﻿using Microsoft.Maui.Controls.Maps;
 using Microsoft.Maui.Devices.Sensors;
 using Microsoft.Maui.Maps;
 using PM2E330074;
@@ -129,9 +128,79 @@ namespace PM2E330074
             MoverMapa(10);
         }
 
-        private void OnSucursal_Clicked(object sender, EventArgs e)
+        private async void OnSucursal_Clicked(object sender, EventArgs e)
         {
-            lblEstado.Text = "Pendiente.";
+            try
+            {
+                var permiso = await Permissions.RequestAsync<Permissions.LocationWhenInUse>();
+
+                if (permiso != PermissionStatus.Granted)
+                {
+                    lblEstado.Text = "Permiso de ubicacion denegado.";
+                    return;
+                }
+
+                var peticion = new GeolocationRequest(
+                    GeolocationAccuracy.Medium,
+                    TimeSpan.FromSeconds(10)
+                );
+
+                Location? ubicacion = await Geolocation.Default.GetLocationAsync(peticion);
+
+                if (ubicacion == null)
+                {
+                    lblEstado.Text = "Ubicacion no disponible (null).";
+                    return;
+                }
+
+                ultimaUbicacion = ubicacion;
+
+                var cercana = sucursales
+                    .Select(s => new
+                    {
+                        s.Nombre,
+                        Distancia = Location.CalculateDistance(
+                            ubicacion,
+                            s.Ubicacion,
+                            DistanceUnits.Kilometers
+                        )
+                    })
+
+                    .OrderBy(s => s.Distancia)
+                    .First();
+
+                lblDistancia.Text = $"Mas cercana: {cercana.Nombre} a {cercana.Distancia:F1} km";
+
+                if (cercana.Distancia <= 25)
+                {
+                    lblCobertura.Text = "Entrega gratis";
+                    lblCobertura.BackgroundColor = Color.FromArgb("#DCFCE7");
+                }
+                else if (cercana.Distancia <= 100)
+                {
+                    lblCobertura.Text = "Entrega con costo";
+                    lblCobertura.BackgroundColor = Color.FromArgb("#FEF3C7");
+                }
+                else
+                {
+                    lblCobertura.Text = "Fuera de cobertura";
+                    lblCobertura.BackgroundColor = Color.FromArgb("#FEE2E2");
+                }
+
+
+
+                lblEstado.Text = $"Latitud: {ubicacion.Latitude:F4} | Longitud: {ubicacion.Longitude:F4}"; }
+            catch (FeatureNotEnabledException) { lblEstado.Text = "GPS apagado. Enciende la ubicacion.";}
+            catch (FeatureNotSupportedException) { lblEstado.Text = "Equipo sin GPS o ubicacion no compatible."; }
+            catch (PermissionException) { lblEstado.Text = "Permiso de ubicacion denegado."; }
+            catch (Exception ex)
+            {
+                lblEstado.Text = "Error: " + ex.Message;
+            }
         }
     }
 }
+
+//La distancia que recorre la aplicacion no es la misma que recorreria un repartidor
+//porque la aplicación calcula la distancia en linea recta entre mi ubicacion y la sucursal.
+//Y el repartidor tiene que recorrer las calles y carreteras para poder llegar, por lo que el recorrido sería mas largo.
